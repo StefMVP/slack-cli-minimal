@@ -7,7 +7,7 @@ from urllib.parse import parse_qs
 
 from slack_sdk import WebClient
 
-from slack_cli_minimal.reader import ReadError, SlackReader
+from slack_reader import ReadError, SlackReader
 
 
 def message(text, ts="1700000000.000001", **fields):

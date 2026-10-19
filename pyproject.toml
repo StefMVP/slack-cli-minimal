@@ -15,10 +15,14 @@ dependencies = ["slack-sdk>=3.33,<4", "python-dotenv>=1,<2"]
 dev = ["build>=1,<2", "ruff>=0.15,<1"]
 
 [project.scripts]
-slack-minimal = "slack_cli_minimal.cli:main"
+slack-minimal = "slack_minimal:main"
 
 [project.urls]
 Source = "https://github.com/StefMVP/slack-cli-minimal"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src"]
+sources = ["src"]
 
 [tool.ruff]
 target-version = "py311"

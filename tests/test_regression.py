@@ -12,8 +12,8 @@ from urllib.parse import parse_qs
 
 from slack_sdk import WebClient
 
-from slack_cli_minimal import cli as slack_cli
-from slack_cli_minimal import reader as slack_read
+import slack_minimal as slack_cli
+import slack_reader as slack_read
 
 
 class SlackTests(unittest.TestCase):

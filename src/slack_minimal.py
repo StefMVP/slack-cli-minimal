@@ -7,8 +7,8 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from importlib.metadata import version
 
-from .reader import ReadError, SlackReader
-from .targets import target, timestamp
+from slack_reader import ReadError, SlackReader
+from slack_targets import target, timestamp
 
 READ_COMMANDS = frozenset(
     {
@@ -396,3 +396,7 @@ def main(argv=None):
     else:
         print(json.dumps(result["error"]), file=sys.stderr)
     return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

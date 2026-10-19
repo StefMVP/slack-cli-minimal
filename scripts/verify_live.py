@@ -6,7 +6,7 @@ import re
 import subprocess
 import sys
 
-from slack_cli_minimal.reader import ReadError, SlackReader
+from slack_reader import ReadError, SlackReader
 
 
 def verify(channel):
@@ -39,7 +39,7 @@ def verify(channel):
                 [
                     sys.executable,
                     "-m",
-                    "slack_cli_minimal",
+                    "slack_minimal",
                     "--json",
                     "search",
                     term,

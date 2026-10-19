@@ -4,8 +4,8 @@ import json
 import unittest
 from unittest.mock import patch
 
-from slack_cli_minimal import cli
-from slack_cli_minimal.targets import target, timestamp
+import slack_minimal as cli
+from slack_targets import target, timestamp
 
 
 class CliTests(unittest.TestCase):

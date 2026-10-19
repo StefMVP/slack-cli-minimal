@@ -14,7 +14,7 @@ from dotenv import dotenv_values
 from slack_sdk import WebClient
 from slack_sdk.errors import SlackApiError
 
-from .targets import target, timestamp
+from slack_targets import target, timestamp
 
 
 class ReadError(Exception):

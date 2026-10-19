@@ -36,13 +36,20 @@ READ_METHODS = frozenset(
 )
 
 
-def get_client():
+def get_client(
+    *,
+    default_file=None,
+    keyring_service="slack-cli-minimal",
+    keyring_account="bot-token",
+):
     token = os.environ.get("SLACK_BOT_TOKEN")
     if not token:
         explicit = os.environ.get("SLACK_ENV_FILE")
         file = (
             Path(explicit).expanduser()
             if explicit
+            else Path(default_file)
+            if default_file
             else Path.home() / ".config/slack-cli-minimal/slack.env"
         )
         if explicit and not file.is_file():
@@ -61,9 +68,9 @@ def get_client():
                     "secret-tool",
                     "lookup",
                     "service",
-                    "slack-cli-minimal",
+                    keyring_service,
                     "account",
-                    "bot-token",
+                    keyring_account,
                 ],
                 capture_output=True,
                 text=True,

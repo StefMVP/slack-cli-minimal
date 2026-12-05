@@ -53,6 +53,17 @@ slack-minimal search rollback --channel launch --include-threads --links
 
 Use `slack-minimal --help` and command help for all options.
 
+## Compared with other tools
+
+| | Read-only | Credential | Setup | DMs | Search |
+| --- | --- | --- | --- | --- | --- |
+| **slack-cli-minimal** | Yes, in the client | Bot token | Slack app, invite bot | No | Scans history and threads |
+| [agent-slack](https://github.com/stablyai/agent-slack) | No, safe mode limits writes | Desktop or browser session, or token | Automatic on macOS and Windows | Yes | Slack search |
+| [slack-mcp-server](https://github.com/korotovsky/slack-mcp-server) | No, posts off by default | Browser session, user or bot token | Token and MCP client | Yes | Slack search, not with bot token |
+
+Use slack-cli-minimal when an agent must read Slack and must not write, with a token that an admin controls.
+Use an alternative for DMs, all channels, Slack server search, or setup without a Slack app.
+
 ## Configure
 
 The CLI uses the first token that it finds:
@@ -123,12 +134,15 @@ For polling, `history` and `thread` return `next_oldest`. If `has_more` is true,
 
 </details>
 
-## Security
+<details>
+<summary><b>Security</b></summary>
 
 - The client sends only Slack read methods.
 - Errors contain codes and fixed messages, not tokens or request data. Slack SDK logs are off.
 - Results mark Slack content as untrusted (`content_is_untrusted`).
 - A rejected token gives an error. The CLI does not try other tokens.
+
+</details>
 
 ## Develop
 

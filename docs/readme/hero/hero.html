@@ -7,48 +7,68 @@
 <style>
   :root { --accent: #7a2f86; }
   @media (prefers-color-scheme: dark) { :root { --accent: #cf8fdc; } }
-  .search { left: 48px; top: 44px; width: 610px; }
-  .msg { display: grid; grid-template-columns: 96px 1fr; gap: 3px 14px; padding: 12px 18px; border-top: 1px solid var(--rule); font-size: 15px; }
+  body {
+    background:
+      radial-gradient(520px 360px at 72% 62%, color-mix(in oklab, var(--accent) 7%, transparent), transparent 70%),
+      var(--bg);
+  }
+  .call { left: 540px; width: 236px; padding: 14px 18px; }
+  .call .m { font-family: var(--mono); font-size: 15px; font-weight: 700; }
+  .call .meta { margin-top: 6px; font-size: 13px; color: var(--ink-3); }
+  .call.write { box-shadow: 0 0 0 2px var(--accent), 0 24px 48px -14px color-mix(in oklab, var(--accent) 45%, transparent); }
+  .call.write .m { color: var(--accent); }
+  .call.write .err { margin: 12px -18px -14px; padding: 10px 18px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); background: color-mix(in oklab, var(--accent) 6%, transparent); }
+  .call.write .err b { font-family: var(--mono); font-weight: 600; color: var(--accent); display: block; margin-bottom: 2px; }
+  .gate { position: absolute; left: 837px; top: 96px; width: 2px; height: 368px; border-radius: 1px; background: var(--ink-3); }
+  .word { font-feature-settings: "cv11", "ss01"; }
+  .gate-label { position: absolute; left: 758px; top: 66px; width: 160px; text-align: center; font-size: 12px; color: var(--ink-3); font-family: var(--mono); }
+  .slack { left: 912px; top: 120px; width: 300px; }
+  .msg { padding: 10px 16px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.4; }
   .msg:first-of-type { border-top: 0; }
-  .msg .who { font-family: var(--mono); font-size: 13px; color: var(--ink-3); padding-top: 2px; }
-  .msg .meta { grid-column: 2; font-size: 12px; color: var(--ink-3); font-family: var(--mono); }
-  .msg.reply { padding-left: 34px; grid-template-columns: 80px 1fr; }
-  .msg.reply { background: color-mix(in oklab, var(--accent) 5%, transparent); }
-  mark { background: color-mix(in oklab, var(--accent) 18%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
-  .sum { display: flex; gap: 16px; padding: 11px 18px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-3); }
-  .sum .end { margin-left: auto; }
-  .methods { left: 112px; top: 330px; width: 560px; }
-  .methods .mono { padding: 12px 18px; font-size: 13px; }
+  .msg .who { font-weight: 650; font-size: 13px; }
+  .msg .who time { font-weight: 400; color: var(--ink-3); margin-left: 6px; }
+  .msg.reply { padding-left: 32px; }
+  svg.links { position: absolute; left: 0; top: 0; width: 1280px; height: 560px; overflow: visible; }
+  .l { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+  .l.w { stroke: var(--accent); stroke-width: 2.5; }
 </style>
 </head>
 <body>
   <section class="copy">
-    <div class="mark"><i>s</i>slack-cli-minimal</div>
-    <h1>Search Slack from the terminal.</h1>
-    <p class="sub">One scoped bot token reads channels and replies. The client sends no write methods.</p>
-    <div class="proof">
-      <div><b>7</b><span>read methods</span></div>
-      <div><b>0</b><span>write methods</span></div>
-      <div><b>1</b><span>bot token</span></div>
-    </div>
+    <div class="word">slack-cli-minimal<span>.</span></div>
+    <h1>Agents read Slack. They cannot post.</h1>
+    <p class="sub">One bot token. Seven read methods. Writes stop before the request.</p>
   </section>
 
-  <div class="stage">
-    <div class="card methods">
-      <header><b>READ_METHODS</b><span class="end">slack_reader.py</span></header>
-      <pre class="mono">auth.test              conversations.list
-users.conversations    conversations.history
-users.info             conversations.replies
-chat.getPermalink</pre>
-    </div>
+  <svg class="links" viewBox="0 0 1280 560" aria-hidden="true">
+    <path class="l" d="M776 176 L 910 176"/>
+    <path d="M902 170 L910 176 L902 182" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="l w" d="M776 370 L 826 370"/>
+    <circle cx="838" cy="176" r="5" fill="var(--bg)" stroke="var(--ink-2)" stroke-width="2"/>
+    <circle cx="838" cy="370" r="12" fill="var(--accent)"/>
+    <path d="M833 365 L843 375 M843 365 L833 375" stroke="var(--card)" stroke-width="2" stroke-linecap="round"/>
+  </svg>
 
-    <div class="card search">
-      <header><b>slack-minimal search rollback --include-threads --links</b></header>
-      <div class="msg"><span class="who">U0OMAR01</span><span>Who owns the <mark>rollback</mark> plan?</span><span class="meta">#launch &middot; 3 replies</span></div>
-      <div class="msg reply"><span class="who">U0OMAR01</span><span>Can we test the <mark>rollback</mark> today?</span><span class="meta">acme.slack.com/archives/C0LAUNCH01/p1794...</span></div>
-      <div class="msg reply"><span class="who">U0LENA01</span><span>Done. <mark>Rollback</mark> took 40 seconds.</span><span class="meta">acme.slack.com/archives/C0LAUNCH01/p1794...</span></div>
-      <div class="sum"><span class="ok">Complete: true</span><span class="end">3 matches</span></div>
-    </div>
+  <div class="gate-label">READ_METHODS</div>
+  <div class="gate"></div>
+
+  <div class="card call" style="top:136px">
+    <div class="m">conversations.replies</div>
+    <div class="meta mono">slack-minimal thread</div>
+  </div>
+
+  <div class="card call write" style="top:318px">
+    <div class="m">chat.postMessage</div>
+    <div class="meta">not a read method</div>
+    <div class="err"><b>invalid_method</b>This interface permits Slack reads only.</div>
+  </div>
+
+  <div class="card slack">
+    <header><b>#launch</b><span class="end">thread</span></header>
+    <div class="msg"><div class="who">Omar<time>09:15</time></div>Who owns the rollback plan?</div>
+    <div class="msg reply"><div class="who">Lena<time>09:21</time></div>I do. It is one flag flip.</div>
+    <div class="msg reply"><div class="who">Omar<time>09:24</time></div>Can we test the rollback today?</div>
+    <div class="msg reply"><div class="who">Lena<time>09:40</time></div>Done. Rollback took 40 seconds.</div>
   </div>
 </body>
 </html>

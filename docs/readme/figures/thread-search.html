@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>thread search</title>
+<link rel="stylesheet" href="../hero/hero.css">
+<style>
+  html, body { width: 860px; height: 450px; }
+  :root { --accent: #7a2f86; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #cf8fdc; } }
+  body {
+    background:
+      radial-gradient(520px 360px at 75% 62%, color-mix(in oklab, var(--accent) 7%, transparent), transparent 70%),
+      var(--bg);
+  }
+  .word { font-feature-settings: "cv11", "ss01"; }
+  .query { position: absolute; left: 48px; top: 40px; font-family: var(--mono); font-size: 14px; color: var(--ink-2); }
+  .query b { color: var(--ink); font-weight: 700; }
+  .chan { z-index: 1; left: 48px; top: 74px; width: 316px; }
+  .thread { left: 482px; top: 176px; width: 330px; }
+  .msg { padding: 10px 16px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.4; }
+  .card header + .msg { border-top: 0; }
+  .msg .who { font-weight: 650; font-size: 13px; }
+  .msg .who time { font-weight: 400; color: var(--ink-3); margin-left: 6px; }
+  .msg.quiet { color: var(--ink-3); }
+  .msg.quiet .who { color: var(--ink-3); }
+  .msg .rc { display: block; margin-top: 4px; font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+  mark { background: color-mix(in oklab, var(--ink) 10%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+  .msg.find { box-shadow: inset 3px 0 0 var(--accent); background: color-mix(in oklab, var(--accent) 6%, transparent); }
+  .msg.find mark { background: color-mix(in oklab, var(--accent) 22%, transparent); }
+  .msg .url { display: block; margin-top: 4px; font-family: var(--mono); font-size: 11.5px; color: var(--accent); }
+  .thread.card { box-shadow: 0 0 0 1px var(--edge), 0 24px 48px -14px color-mix(in oklab, var(--accent) 35%, transparent); }
+  svg.links { position: absolute; left: 0; top: 0; width: 860px; height: 450px; overflow: visible; }
+</style>
+</head>
+<body>
+  <div class="query"><b>search rollback</b> --include-threads --links</div>
+
+  <svg class="links" viewBox="0 0 860 450" aria-hidden="true">
+    <path d="M366 278 C 420 278, 430 194, 480 194" fill="none" stroke="var(--ink-3)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="card chan">
+    <header><b>#launch</b><span class="end">history</span></header>
+    <div class="msg quiet"><div class="who">Ravi<time>11:30</time></div>Load test passed at 3x peak.</div>
+    <div class="msg quiet"><div class="who">Maya<time>10:05</time></div>Status page copy is ready.</div>
+    <div class="msg"><div class="who">Omar<time>09:15</time></div>Who owns the <mark>rollback</mark> plan?<span class="rc">3 replies</span></div>
+    <div class="msg quiet"><div class="who">Maya<time>09:02</time></div>Launch is Thursday 16:00 UTC.</div>
+  </div>
+
+  <div class="card thread">
+    <header><b>Thread</b><span class="end">3 replies</span></header>
+    <div class="msg quiet"><div class="who">Lena<time>09:21</time></div>I do. It is one flag flip.</div>
+    <div class="msg"><div class="who">Omar<time>09:24</time></div>Can we test the <mark>rollback</mark> today?</div>
+    <div class="msg find"><div class="who">Lena<time>09:40</time></div>Done. <mark>Rollback</mark> took 40 seconds.<span class="url">acme.slack.com/archives/…/p1794994800000100</span></div>
+  </div>
+</body>
+</html>

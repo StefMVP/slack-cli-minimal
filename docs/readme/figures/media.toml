@@ -1,0 +1,10 @@
+out_dir = ".."
+
+[[shots]]
+name = "thread-search"
+url = "thread-search.html"
+width = 860
+height = 450
+themes = ["light", "dark"]
+formats = ["webp"]
+wait_ms = 300

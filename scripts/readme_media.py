@@ -6,7 +6,6 @@ Needs Chromium (CHROMIUM, default /usr/bin/chromium), ImageMagick and ffmpeg
 with libwebp.
 """
 
-import base64
 import html
 import json
 import os
@@ -212,27 +211,6 @@ white-space:pre-wrap;word-break:break-all}}
 <span class="t">slack-minimal</span></div><div class="o"><pre>{body}</pre></div></div>"""
 
 
-def banner(capture):
-    image = base64.b64encode(capture.read_bytes()).decode()
-    return f"""<!doctype html><meta charset="utf-8"><style>
-html,body{{margin:0;width:1280px;height:560px;overflow:hidden}}
-body{{background:radial-gradient(circle at 85% 10%,#1d3b2a 0,transparent 45%),
-radial-gradient(circle at 0 100%,#1b2238 0,transparent 50%),#0b0d12;
-font-family:Inter,system-ui,sans-serif;color:#f5f5f7;position:relative}}
-.l{{position:absolute;left:80px;top:112px;width:560px}}
-.n{{display:flex;align-items:center;gap:16px;font-size:26px;font-weight:600;color:#c9d1d9}}
-.i{{width:44px;height:44px;border-radius:11px;background:#1f2630;display:grid;
-place-items:center;font:700 24px {FONT};color:#3fb950}}
-h1{{font-size:58px;line-height:1.02;letter-spacing:-2px;margin:34px 0 22px;font-weight:800}}
-h1 span{{color:#3fb950}}
-p{{font-size:22px;line-height:1.45;color:#9aa4b2;margin:0}}
-img{{position:absolute;left:640px;top:88px;width:620px;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}}
-</style><div class="l"><div class="n"><div class="i">#</div>slack-cli-minimal</div>
-<h1>Search Slack<br><span>from the terminal.</span></h1>
-<p>Channels, threads and links with a scoped bot token. Read-only.</p></div>
-<img src="data:image/png;base64,{image}">"""
-
-
 def main():
     for tool in ("magick", "ffmpeg"):
         if not shutil.which(tool):
@@ -273,27 +251,6 @@ def main():
             browser = playwright.chromium.launch(
                 executable_path=os.environ.get("CHROMIUM", "/usr/bin/chromium")
             )
-            page = browser.new_page(
-                viewport={"width": 1340, "height": 800}, device_scale_factor=2
-            )
-
-            def shot(markup, path, selector=".w"):
-                page.set_content(markup)
-                page.locator(selector).screenshot(path=str(path), omit_background=True)
-
-            for theme in THEMES:
-                for name, block in (("search", "find"), ("thread", "short")):
-                    shot(
-                        terminal(theme, [blocks[block]], width=680),
-                        OUT / f"{name}-{theme}.png",
-                    )
-            shot(
-                terminal("dark", [blocks["channels"], blocks["short"]], width=600),
-                tmp / "banner-terminal.png",
-            )
-            page.set_viewport_size({"width": 1280, "height": 560})
-            page.set_content(banner(tmp / "banner-terminal.png"))
-            page.screenshot(path=str(OUT / "banner.png"))
 
             # Demo: type each command, then show its real output.
             demo = browser.new_page(
@@ -341,8 +298,6 @@ def main():
             ],
             check=True,
         )
-    for path in sorted(OUT.glob("*.png")):
-        subprocess.run(["magick", str(path), "-strip", str(path)], check=True)
     for path in sorted(OUT.iterdir()):
         print(f"{path.relative_to(ROOT)}  {path.stat().st_size // 1024} KB")
 

@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
-  <img src="docs/readme/banner-light.webp" width="100%" alt="slack-minimal search finds rollback in a #launch message and two thread replies, each with a source link, next to the seven Slack read methods the client permits">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="The client sends conversations.replies to Slack and reads the #launch thread. It stops chat.postMessage with invalid_method before the request.">
 </picture>
 
 # slack-cli-minimal
@@ -18,18 +18,10 @@ Read and search Slack channels and threads from the terminal with one scoped bot
 - **Known coverage.** Each search reports `complete`, cursors and source errors.
 - **For scripts and agents.** `--json` gives one stable envelope. [SKILL.md](SKILL.md) tells an agent how to use the CLI.
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/search-dark.png"><img src="docs/readme/search-light.png" alt="Search for rollback in all joined channels and their threads"></picture>
-      <br><b>Search</b><br><sub>Channels and threads</sub>
-    </td>
-    <td align="center" width="50%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/thread-dark.png"><img src="docs/readme/thread-light.png" alt="A thread read by channel name and parent timestamp"></picture>
-      <br><b>Thread</b><br><sub>Replies in order</sub>
-    </td>
-  </tr>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/thread-search-dark.webp">
+  <img src="docs/readme/thread-search-light.webp" width="100%" alt="search rollback with --include-threads finds the word in a #launch message and in two replies of its thread. Each reply match has a source link.">
+</picture>
 
 ## Quick start
 
@@ -143,10 +135,10 @@ For polling, `history` and `thread` return `next_oldest`. If `has_more` is true,
 uv sync --extra dev
 uv run python -m unittest discover -s tests
 uv run ruff check . && uv run ruff format --check .
-uv run --with playwright python scripts/readme_media.py   # README media from sample data
+uv run --with playwright python scripts/readme_media.py   # README demo from sample data
 ```
 
-The media script runs the CLI against a local fake Slack API. It needs Chromium, ImageMagick and ffmpeg.
+The demo script runs the CLI against a local fake Slack API. It needs Chromium, ImageMagick and ffmpeg.
 
 ## License
 

@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
-  <img src="docs/readme/banner-light.webp" width="100%" alt="The client sends conversations.replies to Slack and reads the #launch thread. It stops chat.postMessage with invalid_method before the request.">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="A Slack channel with search hits for rollback marked and a read-only message box">
 </picture>
 
 # slack-cli-minimal

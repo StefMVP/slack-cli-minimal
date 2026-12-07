@@ -7,8 +7,6 @@
 
 Read and search Slack channels and threads from the terminal with one scoped bot token. The client has no Slack write methods.
 
-<img src="docs/readme/demo.webp" width="100%" alt="List channels, search a channel and its threads, then read a thread from a link">
-
 ## Why
 
 - **Read-only.** The client permits seven Slack read methods. Other methods fail before a request.
@@ -135,7 +133,6 @@ For polling, `history` and `thread` return `next_oldest`. If `has_more` is true,
 uv sync --extra dev
 uv run python -m unittest discover -s tests
 uv run ruff check . && uv run ruff format --check .
-uv run --with playwright python scripts/readme_media.py   # README demo from sample data
 ```
 
 The demo script runs the CLI against a local fake Slack API. It needs Chromium, ImageMagick and ffmpeg.

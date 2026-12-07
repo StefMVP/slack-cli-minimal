@@ -1,18 +1,11 @@
-<p align="center">
-  <img src="docs/readme/banner.png" alt="slack-cli-minimal: search Slack from the terminal" width="100%">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="slack-minimal search finds rollback in a #launch message and two thread replies, each with a source link, next to the seven Slack read methods the client permits">
+</picture>
 
-<p align="center">
-  <b>Read and search Slack channels and threads from the terminal.</b><br>
-  It uses one scoped bot token. All commands read data. The client has no Slack write methods.
-</p>
+# slack-cli-minimal
 
-<p align="center">
-  <img src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square" alt="MIT license">
-  <img src="https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python 3.11 or later">
-  <img src="https://img.shields.io/badge/Slack-read%20only-4a154b?style=flat-square" alt="Slack read only">
-  <img src="https://img.shields.io/badge/install-uv%20tool-8e8e93?style=flat-square" alt="Install with uv tool">
-</p>
+Read and search Slack channels and threads from the terminal with one scoped bot token. The client has no Slack write methods.
 
 <img src="docs/readme/demo.webp" width="100%" alt="List channels, search a channel and its threads, then read a thread from a link">
 

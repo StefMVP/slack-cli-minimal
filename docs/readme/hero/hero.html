@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>slack-cli-minimal hero</title>
+<link rel="stylesheet" href="hero.css">
+<style>
+  :root { --accent: #7a2f86; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #cf8fdc; } }
+  .search { left: 48px; top: 44px; width: 610px; }
+  .msg { display: grid; grid-template-columns: 96px 1fr; gap: 3px 14px; padding: 12px 18px; border-top: 1px solid var(--rule); font-size: 15px; }
+  .msg:first-of-type { border-top: 0; }
+  .msg .who { font-family: var(--mono); font-size: 13px; color: var(--ink-3); padding-top: 2px; }
+  .msg .meta { grid-column: 2; font-size: 12px; color: var(--ink-3); font-family: var(--mono); }
+  .msg.reply { padding-left: 34px; grid-template-columns: 80px 1fr; }
+  .msg.reply { background: color-mix(in oklab, var(--accent) 5%, transparent); }
+  mark { background: color-mix(in oklab, var(--accent) 18%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+  .sum { display: flex; gap: 16px; padding: 11px 18px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-3); }
+  .sum .end { margin-left: auto; }
+  .methods { left: 112px; top: 330px; width: 560px; }
+  .methods .mono { padding: 12px 18px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <section class="copy">
+    <div class="mark"><i>s</i>slack-cli-minimal</div>
+    <h1>Search Slack from the terminal.</h1>
+    <p class="sub">One scoped bot token reads channels and replies. The client sends no write methods.</p>
+    <div class="proof">
+      <div><b>7</b><span>read methods</span></div>
+      <div><b>0</b><span>write methods</span></div>
+      <div><b>1</b><span>bot token</span></div>
+    </div>
+  </section>
+
+  <div class="stage">
+    <div class="card methods">
+      <header><b>READ_METHODS</b><span class="end">slack_reader.py</span></header>
+      <pre class="mono">auth.test              conversations.list
+users.conversations    conversations.history
+users.info             conversations.replies
+chat.getPermalink</pre>
+    </div>
+
+    <div class="card search">
+      <header><b>slack-minimal search rollback --include-threads --links</b></header>
+      <div class="msg"><span class="who">U0OMAR01</span><span>Who owns the <mark>rollback</mark> plan?</span><span class="meta">#launch &middot; 3 replies</span></div>
+      <div class="msg reply"><span class="who">U0OMAR01</span><span>Can we test the <mark>rollback</mark> today?</span><span class="meta">acme.slack.com/archives/C0LAUNCH01/p1794...</span></div>
+      <div class="msg reply"><span class="who">U0LENA01</span><span>Done. <mark>Rollback</mark> took 40 seconds.</span><span class="meta">acme.slack.com/archives/C0LAUNCH01/p1794...</span></div>
+      <div class="sum"><span class="ok">Complete: true</span><span class="end">3 matches</span></div>
+    </div>
+  </div>
+</body>
+</html>

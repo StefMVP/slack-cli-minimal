@@ -11,7 +11,7 @@ Read and search Slack channels and threads from the terminal with one scoped bot
 
 - **Read-only.** The client permits seven Slack read methods. Other methods fail before a request.
 - **One bot token.** No browser cookies, browser session or user token.
-- **Thread search.** Search reads replies too, also new replies on old parents.
+- **Thread search.** Search reads thread replies too, including new replies on old messages.
 - **Source links.** `--links` adds a Slack link to each match.
 - **Known coverage.** Each search reports `complete`, cursors and source errors.
 - **For scripts and agents.** `--json` gives one stable envelope. [SKILL.md](SKILL.md) tells an agent how to use the CLI.

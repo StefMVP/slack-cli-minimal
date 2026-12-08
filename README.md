@@ -3,7 +3,7 @@
   <img src="docs/readme/banner-light.webp" width="100%" alt="A Slack channel with search hits for rollback marked and a read-only message box">
 </picture>
 
-# slack-cli-minimal
+# slack-read
 
 Read and search Slack channels and threads from the terminal with one scoped bot token. The client has no Slack write methods.
 
@@ -27,24 +27,24 @@ You need Python 3.11 or later, [uv](https://docs.astral.sh/uv/) and a Slack app 
 For a new app, use [slack-manifest.json](slack-manifest.json). Invite the bot to each channel that it must read.
 
 ```sh
-uv tool install git+https://github.com/StefMVP/slack-cli-minimal
+uv tool install git+https://github.com/StefMVP/slack-read
 export SLACK_BOT_TOKEN=xoxb-...
-slack-minimal status
-slack-minimal channels
-slack-minimal search rollback --channel launch --include-threads --links
+slack-read status
+slack-read channels
+slack-read search rollback --channel launch --include-threads --links
 ```
 
-Use `slack-minimal --help` and command help for all options.
+Use `slack-read --help` and command help for all options.
 
 ## Compared with other tools
 
 | | Read-only | Credential | Setup | DMs | Search |
 | --- | --- | --- | --- | --- | --- |
-| **slack-cli-minimal** | Yes, in the client | Bot token | Slack app, invite bot | No | Scans history and threads |
+| **slack-read** | Yes, in the client | Bot token | Slack app, invite bot | No | Scans history and threads |
 | [agent-slack](https://github.com/stablyai/agent-slack) | No, safe mode limits writes | Desktop or browser session, or token | Automatic on macOS and Windows | Yes | Slack search |
 | [slack-mcp-server](https://github.com/korotovsky/slack-mcp-server) | No, posts off by default | Browser session, user or bot token | Token and MCP client | Yes | Slack search, not with bot token |
 
-Use slack-cli-minimal when an agent must read Slack and must not write, with a token that an admin controls.
+Use slack-read when an agent must read Slack and must not write, with a token that an admin controls.
 Use an alternative for DMs, all channels, Slack server search, or setup without a Slack app.
 
 ## Configure
@@ -54,12 +54,14 @@ The CLI uses the first token that it finds:
 ```sh
 SLACK_BOT_TOKEN=xoxb-...                       # 1. environment variable
 SLACK_ENV_FILE=~/private/slack.env             # 2. file with SLACK_BOT_TOKEN=...; an error if it is missing
-                                               # 3. ~/.config/slack-cli-minimal/slack.env
-secret-tool store --label 'Slack CLI Minimal' service slack-cli-minimal account bot-token
+                                               # 3. ~/.config/slack-read/slack.env
+secret-tool store --label 'Slack Read' service slack-read account bot-token
                                                # 4. Linux desktop keyring
 ```
 
 Keep the token file outside the repository, with mode `600`.
+
+This project was `slack-cli-minimal`. Old installs continue to work: the CLI also reads `~/.config/slack-cli-minimal/slack.env` and the `slack-cli-minimal` keyring service, `slack-minimal` runs the same CLI, and `import slack_minimal` loads `slack_read`.
 
 | Scope | For |
 | --- | --- |
@@ -73,15 +75,15 @@ Keep the token file outside the repository, with mode `600`.
 Put `--json` before the command.
 
 ```sh
-slack-minimal --json status                       # workspace and bot identity
-slack-minimal --json channels [--all]             # one page of joined (or all accessible) channels
-slack-minimal --json history launch --limit 50    # channel history; ID, exact name or message link
-slack-minimal --json thread 'https://acme.slack.com/archives/C0LAUNCH01/p1794993300000100'
-slack-minimal --json thread launch 1794993300.000100
-slack-minimal --json search timeout --term retry --match any --context 1
-slack-minimal --json search --channel C0LAUNCH01 --from U0OMAR01 --after 2026-01-01
-slack-minimal --json link launch 1794993300.000100   # source link for one message
-slack-minimal --json users U0OMAR01 U0LENA01         # names; needs users:read
+slack-read --json status                       # workspace and bot identity
+slack-read --json channels [--all]             # one page of joined (or all accessible) channels
+slack-read --json history launch --limit 50    # channel history; ID, exact name or message link
+slack-read --json thread 'https://acme.slack.com/archives/C0LAUNCH01/p1794993300000100'
+slack-read --json thread launch 1794993300.000100
+slack-read --json search timeout --term retry --match any --context 1
+slack-read --json search --channel C0LAUNCH01 --from U0OMAR01 --after 2026-01-01
+slack-read --json link launch 1794993300.000100   # source link for one message
+slack-read --json users U0OMAR01 U0LENA01         # names; needs users:read
 ```
 
 Use `--fields ts,text,user,parent.text,url` for compact messages. Errors, counters and cursors stay.
@@ -134,8 +136,6 @@ uv sync --extra dev
 uv run python -m unittest discover -s tests
 uv run ruff check . && uv run ruff format --check .
 ```
-
-The demo script runs the CLI against a local fake Slack API. It needs Chromium, ImageMagick and ffmpeg.
 
 ## License
 

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
-name = "slack-cli-minimal"
+name = "slack-read"
 version = "0.1.0"
 description = "Read and search Slack with a scoped bot token."
 readme = "README.md"
@@ -15,10 +15,11 @@ dependencies = ["slack-sdk>=3.33,<4", "python-dotenv>=1,<2"]
 dev = ["build>=1,<2", "ruff>=0.15,<1"]
 
 [project.scripts]
-slack-minimal = "slack_minimal:main"
+slack-read = "slack_read:main"
+slack-minimal = "slack_read:main"
 
 [project.urls]
-Source = "https://github.com/StefMVP/slack-cli-minimal"
+Source = "https://github.com/StefMVP/slack-read"
 
 [tool.hatch.build.targets.wheel]
 only-include = ["src"]

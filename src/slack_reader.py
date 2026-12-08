@@ -36,10 +36,32 @@ READ_METHODS = frozenset(
 )
 
 
+# The first name is current. Later names keep old installs working.
+CONFIG_NAMES = ("slack-read", "slack-cli-minimal")
+
+
+def default_env_file():
+    files = [Path.home() / ".config" / name / "slack.env" for name in CONFIG_NAMES]
+    return next((file for file in files if file.is_file()), files[0])
+
+
+def keyring_token(service, account):
+    try:
+        stored = subprocess.run(
+            ["secret-tool", "lookup", "service", service, "account", account],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return stored.stdout.strip() if stored.returncode == 0 else None
+
+
 def get_client(
     *,
     default_file=None,
-    keyring_service="slack-cli-minimal",
+    keyring_service=None,
     keyring_account="bot-token",
 ):
     token = os.environ.get("SLACK_BOT_TOKEN")
@@ -50,7 +72,7 @@ def get_client(
             if explicit
             else Path(default_file)
             if default_file
-            else Path.home() / ".config/slack-cli-minimal/slack.env"
+            else default_env_file()
         )
         if explicit and not file.is_file():
             raise ReadError(
@@ -61,32 +83,17 @@ def get_client(
             raise ReadError(
                 "not_configured", "The selected SLACK_ENV_FILE has no Slack token."
             )
-    if not token:
-        try:
-            stored = subprocess.run(
-                [
-                    "secret-tool",
-                    "lookup",
-                    "service",
-                    keyring_service,
-                    "account",
-                    keyring_account,
-                ],
-                capture_output=True,
-                text=True,
-                timeout=10,
-            )
-            if stored.returncode == 0:
-                token = stored.stdout.strip()
-        except (OSError, subprocess.TimeoutExpired):
-            pass
+    for service in (keyring_service,) if keyring_service else CONFIG_NAMES:
+        if token:
+            break
+        token = keyring_token(service, keyring_account)
     if not token:
         raise ReadError(
             "not_configured",
             "Configure SLACK_BOT_TOKEN, the saved Slack environment file, or the desktop keyring.",
         )
     # The CLI returns safe error fields. SDK debug output can include request data.
-    logger = logging.getLogger("slack-cli-minimal.transport")
+    logger = logging.getLogger("slack-read.transport")
     logger.disabled = True
     return WebClient(token=token, timeout=20, retry_handlers=[], logger=logger)
 

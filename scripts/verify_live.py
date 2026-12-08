@@ -39,7 +39,7 @@ def verify(channel):
                 [
                     sys.executable,
                     "-m",
-                    "slack_minimal",
+                    "slack_read",
                     "--json",
                     "search",
                     term,

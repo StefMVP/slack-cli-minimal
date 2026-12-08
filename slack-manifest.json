@@ -1,10 +1,10 @@
 {
   "display_information": {
-    "name": "Slack CLI Minimal",
+    "name": "Slack Read",
     "description": "Read and search channel messages and threads."
   },
   "features": {
-    "bot_user": {"display_name": "Slack CLI Minimal", "always_online": false}
+    "bot_user": {"display_name": "Slack Read", "always_online": false}
   },
   "oauth_config": {
     "scopes": {

@@ -8,3 +8,4 @@ dist/
 .env.*
 .worktrees/
 reports/
+.land/

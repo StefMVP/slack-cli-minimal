@@ -4,7 +4,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-import slack_minimal as cli
+import slack_read as cli
 from slack_targets import target, timestamp
 
 

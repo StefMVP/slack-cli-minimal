@@ -4,6 +4,7 @@ import contextlib
 import io
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,7 +13,7 @@ from urllib.parse import parse_qs
 
 from slack_sdk import WebClient
 
-import slack_minimal as slack_cli
+import slack_read as slack_cli
 import slack_reader as slack_read
 
 
@@ -280,6 +281,49 @@ class SlackTests(unittest.TestCase):
             ):
                 with self.assertRaises(slack_read.ReadError):
                     slack_read.get_client()
+
+    def test_saved_file_prefers_new_name_and_falls_back_to_old_name(self):
+        with tempfile.TemporaryDirectory() as folder:
+            home = Path(folder)
+            old = home / ".config/slack-cli-minimal/slack.env"
+            new = home / ".config/slack-read/slack.env"
+            old.parent.mkdir(parents=True)
+            old.write_text("SLACK_BOT_TOKEN=test-old\n")
+            with (
+                patch.dict(os.environ, {}, clear=True),
+                patch.object(Path, "home", return_value=home),
+                patch("slack_reader.keyring_token", return_value=None) as keyring,
+            ):
+                self.assertEqual(slack_read.default_env_file(), old)
+                self.assertEqual(slack_read.get_client().token, "test-old")
+                new.parent.mkdir(parents=True)
+                new.write_text("SLACK_BOT_TOKEN=test-new\n")
+                self.assertEqual(slack_read.default_env_file(), new)
+                self.assertEqual(slack_read.get_client().token, "test-new")
+            keyring.assert_not_called()
+
+    def test_keyring_prefers_new_service_and_falls_back_to_old_service(self):
+        def lookup(command, **_):
+            service = command[command.index("service") + 1]
+            found = {"slack-cli-minimal": "test-old-keyring"}.get(service)
+            return subprocess.CompletedProcess(command, 0 if found else 1, found or "")
+
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch.dict(os.environ, {}, clear=True),
+            patch.object(Path, "home", return_value=Path(folder)),
+            patch("slack_reader.subprocess.run", side_effect=lookup) as run,
+        ):
+            self.assertEqual(slack_read.get_client().token, "test-old-keyring")
+        services = [call.args[0][3] for call in run.call_args_list]
+        self.assertEqual(services, ["slack-read", "slack-cli-minimal"])
+
+    def test_old_module_name_still_imports(self):
+        import slack_minimal
+
+        self.assertIs(slack_minimal.main, slack_cli.main)
+        self.assertIs(slack_minimal.parser, slack_cli.parser)
+        self.assertEqual(slack_minimal.parser().prog, "slack-read")
 
 
 if __name__ == "__main__":

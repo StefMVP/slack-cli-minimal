@@ -1,9 +1,9 @@
 ---
-name: slack-cli-minimal
+name: slack-read
 description: Read and search Slack channels and threads with a scoped bot token.
 ---
 
-Run `slack-minimal --json status` and check the workspace identity.
+Run `slack-read --json status` and check the workspace identity.
 Use `channels` to find joined channels. Follow `next_cursor` when present.
 Use command help for exact arguments. Put `--json` before the command.
 
